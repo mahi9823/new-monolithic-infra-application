@@ -21,10 +21,14 @@ module "key_vault" {
   rg_ids     = module.resource_group.rg_ids
 }
 
+resource "random_id" "sql_name_suffix" {
+  byte_length = 2
+}
+
 module "sql_server" {
   depends_on      = [module.resource_group]
   source          = "../../modules/azurerm_sql_server"
-  sql_server_name = "sql-dev-todoapp-786"
+  sql_server_name = "sql-dev-todoapp-786-${random_id.sql_name_suffix.hex}"
   rg_name         = module.resource_group.rg_names["rg1"]
   location        = "centralindia"
   admin_username  = "devopsadmin"
