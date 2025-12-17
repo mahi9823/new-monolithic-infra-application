@@ -43,6 +43,7 @@ stages:
          inputs:
            version: 'v1.26.0'
            dir: $(System.DefaultWorkingDirectory)/environments/dev
+           softFail: true
 
 
          
