@@ -1,5 +1,6 @@
-trigger:
-- feature
+trigger: 
+- feature/*
+
 
 pool: mahesh_agent
 
@@ -7,22 +8,22 @@ variables:
   workDir: '$(System.DefaultWorkingDirectory)/environments/dev'
 
 stages:
-  - stage: Build
-    displayName: Build
-    jobs:       
-    - job: TerraformInitPlan
-      displayName: Terraform Init and Plan Job
-      steps: 
-      - task: TerraformInstaller@1
-        inputs:
-         terraformVersion: '1.14.2'
-      - task: CmdLine@2
-        displayName: Terraform Init
-        inputs:
-         script: |
-          terraform version
-          terraform init `
-          -backend-config="storage_account_name=stg23" `
-          -backend-config="container_name=cont23" `
-          -backend-config="key=tfstate"
-         workingDirectory: $(System.DefaultWorkingDirectory)/environments/dev
+- stage: Build
+  displayName: Build
+  jobs:       
+  - job: TerraformInitPlan
+    displayName: Terraform Init and Plan Job
+    steps: 
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
+        backendServiceArm: 'make_new'
+        backendAzureRmStorageAccountName: 'stg23'
+        backendAzureRmContainerName: 'cont23'
+        backendAzureRmKey: 'dev.tfstate'
+    
