@@ -12,3 +12,8 @@ variable "networks" {
     })),[])
   }))
 }
+
+variable "rg_ids" {
+  type    = map(string)
+  default = {}
+}

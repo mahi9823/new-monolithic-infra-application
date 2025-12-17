@@ -6,23 +6,26 @@ module "resource_group" {
 module "network" {
   source   = "../../modules/azurerm_networking"
   networks = var.networks
+  rg_ids   = module.resource_group.rg_ids
 }
 
 module "public_ip" {
   source     = "../../modules/azurerm_public_ip"
   public_ips = var.public_ips
+  rg_ids     = module.resource_group.rg_ids
 }
 
 module "key_vault" {
   source     = "../../modules/azurerm_key_vault"
   key_vaults = var.key_vaults
+  rg_ids     = module.resource_group.rg_ids
 }
 
 module "sql_server" {
   depends_on      = [module.resource_group]
   source          = "../../modules/azurerm_sql_server"
   sql_server_name = "sql-dev-todoapp-786"
-  rg_name         = "rg-dev-todoapp-01"
+  rg_name         = module.resource_group.rg_names["rg1"]
   location        = "centralindia"
   admin_username  = "devopsadmin"
   admin_password  = "P@ssw01rd@123"

@@ -21,3 +21,8 @@ variable "public_ips" {
     tags                    = optional(map(string), {})
   }))
 }
+
+variable "rg_ids" {
+  type    = map(string)
+  default = {}
+}

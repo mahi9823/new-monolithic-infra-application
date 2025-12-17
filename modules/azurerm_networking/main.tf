@@ -1,6 +1,10 @@
 resource "azurerm_virtual_network" "virtual_networks" {
   for_each = var.networks
 
+  depends_on = [
+    null_resource.rg_ready
+  ]
+
   name                = each.value.name
   resource_group_name = each.value.resource_group_name
   location            = each.value.location
@@ -15,3 +19,9 @@ resource "azurerm_virtual_network" "virtual_networks" {
     }
   }
 }
+
+resource "null_resource" "rg_ready" {
+  triggers = {
+    rg_ids = join(",", sort(values(var.rg_ids)))
+  }
+} 

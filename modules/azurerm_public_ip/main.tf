@@ -9,6 +9,10 @@ locals {
 resource "azurerm_public_ip" "pip" {
   for_each = var.public_ips
 
+  depends_on = [
+    null_resource.rg_ready
+  ]
+
   name                = each.value.name
   resource_group_name = each.value.resource_group_name
   location            = each.value.location
@@ -48,10 +52,13 @@ resource "azurerm_public_ip" "pip" {
       tags["last_modified"], # example of dynamic tag ignore
     ]
   }
+}
 
-  depends_on = [
-    # future dependency placeholder
-  ]
+resource "null_resource" "rg_ready" {
+  # Triggers on resource group ids passed from root module so this module waits until RGs exist
+  triggers = {
+    rg_ids = join(",", sort(values(var.rg_ids)))
+  }
 }
 
 output "public_ip_addresses" {

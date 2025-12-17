@@ -2,6 +2,11 @@ data "azurerm_client_config" "current" {}
 
 resource "azurerm_key_vault" "kv" {
   for_each                    = var.key_vaults
+
+  depends_on = [
+    null_resource.rg_ready
+  ]
+
   name                        = each.value.kv_name
   location                    = each.value.location
   resource_group_name         = each.value.rg_name
@@ -36,3 +41,9 @@ resource "azurerm_key_vault" "kv" {
     ]
   }
 }
+
+resource "null_resource" "rg_ready" {
+  triggers = {
+    rg_ids = join(",", sort(values(var.rg_ids)))
+  }
+} 
