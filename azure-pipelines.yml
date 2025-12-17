@@ -45,6 +45,45 @@ stages:
            dir: $(System.DefaultWorkingDirectory)/environments/dev
            softFail: true
 
-
-         
     
+   - job: TfLintScanningJob
+     displayName: TFLINT
+     pool: mahesh_agent
+     steps:
+       - task: CmdLine@2
+         inputs:
+           script: 'echo tflintscanning......'  
+    
+- stage: Deploy
+  displayName: Deploy
+  jobs:
+   - job: ManualValidatio
+     displayName: Please Validate
+     pool: server
+     steps:
+     - task: ManualValidation@1
+       inputs:
+         notifyUsers: 'mhosing24@outlook.com'
+         approvers: 'mhosing24@outlook.com'
+         instructions: 'Please check the code and validate'
+
+   - job: TerraformApply      
+     displayName: Terraform Apply
+     pool: mahesh_agent
+     steps:
+     - task: TerraformTask@5
+       inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: $(workDir)
+        backendServiceArm: 'make_new'
+        backendAzureRmStorageAccountName: 'stg23'
+        backendAzureRmContainerName: 'cont23'
+        backendAzureRmKey: 'dev.tfstate'
+
+     - task: TerraformTask@5
+       inputs:
+         provider: azurerm
+         command: apply
+         workingDirectory: $(workDir) 
+         environmentServiceNameAzureRM: 'make_new'
