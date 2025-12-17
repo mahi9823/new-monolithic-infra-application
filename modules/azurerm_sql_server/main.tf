@@ -9,3 +9,10 @@ resource "azurerm_mssql_server" "sql_server" {
   public_network_access_enabled = false
   tags = var.tags
 }
+
+resource "azurerm_mssql_server_extended_auditing_policy" "audit" {
+  server_id              = azurerm_mssql_server.sql_server.id
+  enabled                = var.enable_auditing
+  log_monitoring_enabled = true
+  retention_in_days      = var.audit_retention_days
+}
