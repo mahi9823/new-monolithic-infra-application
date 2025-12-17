@@ -54,3 +54,15 @@ stages:
          inputs:
            script: 'echo tflintscanning......'  
     
+- stage: Deploy
+  displayName: Deploy
+  jobs:
+   - job: ManualValidatio
+     displayName: Please Validate
+     pool: server
+     steps:
+     - task: ManualValidation@1
+       inputs:
+         notifyUsers: 'mhosing24@outlook.com'
+         approvers: 'mhosing24@outlook.com'
+         instructions: 'Please check the code and validate'
