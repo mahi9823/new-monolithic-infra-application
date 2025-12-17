@@ -1,0 +1,15 @@
+trigger:
+- feature
+
+pool: mahesh_agent
+
+variables:
+  workDir: '$(System.DefaultWorkingDirectory)/environments/dev'
+
+stages:
+  - stage: Build
+    displayName: Build
+    jobs:
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
