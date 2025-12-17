@@ -45,6 +45,12 @@ stages:
            dir: $(System.DefaultWorkingDirectory)/environments/dev
            softFail: true
 
-
-         
+    
+   - job: TfLintScanningJob
+     displayName: TFLINT
+     pool: mahesh_agent
+     steps:
+       - task: CmdLine@2
+         inputs:
+           script: 'echo tflintscanning......'  
     
