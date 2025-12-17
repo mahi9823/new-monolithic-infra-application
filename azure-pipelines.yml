@@ -9,7 +9,10 @@ variables:
 stages:
   - stage: Build
     displayName: Build
-    jobs:
-    - task: TerraformInstaller@1
-      inputs:
-        terraformVersion: 'latest'
+    jobs:       
+    - job: TerraformInitPlan
+      displayName: Terraform Init and Plan Job
+      steps: 
+      - task: TerraformInstaller@1
+        inputs:
+         terraformVersion: 'latest'
