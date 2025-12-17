@@ -26,4 +26,10 @@ stages:
         backendAzureRmStorageAccountName: 'stg23'
         backendAzureRmContainerName: 'cont23'
         backendAzureRmKey: 'dev.tfstate'
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'plan'
+        workingDirectory: '$(System.DefaultWorkingDirectory)//environments/dev'
+        environmentServiceNameAzureRM: 'make_new'
     
