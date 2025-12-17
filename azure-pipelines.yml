@@ -42,7 +42,7 @@ stages:
        - task: tfsec@1
          inputs:
            version: 'v1.26.0'
-           dir: '''$(System.DefaultWorkingDirectory)/environments/dev'''
+           dir: $(System.DefaultWorkingDirectory)/environments/dev
 
 
          
