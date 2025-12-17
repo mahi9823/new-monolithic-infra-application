@@ -69,7 +69,7 @@ stages:
 
    - job: TerraformApply      
      displayName: Terraform Apply
-     pool: Default
+     pool: mahesh_agent
      steps:
      - task: TerraformTask@5
        inputs:
